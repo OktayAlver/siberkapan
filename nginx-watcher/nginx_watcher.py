@@ -327,13 +327,15 @@ class LogTailer:
             self._inode = None
 
     def _reopen_if_rotated(self):
+        """Donus: rotate edilen eski dosyada henuz okunmamis satirlar."""
+        rest = []
         try:
             st = os.stat(self.path)
         except FileNotFoundError:
-            return
+            return rest
         if self._fh is None:
             self._open_at_end()
-            return
+            return rest
         try:
             cur_inode = os.fstat(self._fh.fileno()).st_ino
         except Exception:
@@ -341,6 +343,7 @@ class LogTailer:
         if st.st_ino != cur_inode:
             log.info(f"Log rotate algilandi ({self.path}), yeniden aciliyor")
             try:
+                rest = self._fh.readlines()
                 self._fh.close()
             except Exception:
                 pass
@@ -350,14 +353,19 @@ class LogTailer:
             except FileNotFoundError:
                 self._fh = None
                 self._inode = None
+        elif st.st_size < self._fh.buffer.tell():
+            # copytruncate: inode ayni kalir, dosya sifirlanir
+            log.info(f"Log kuculdu ({self.path}), basa sariliyor")
+            self._fh.seek(0)
+        return rest
 
     def read_new_lines(self):
-        self._reopen_if_rotated()
+        rest = self._reopen_if_rotated()
         if self._fh is None:
             self._open_at_end()
         if self._fh is None:
-            return []
-        return self._fh.readlines()
+            return rest
+        return rest + self._fh.readlines()
 
 
 # ── COKLU SITE LOG IZLEME ────────────────────────────────────────────
