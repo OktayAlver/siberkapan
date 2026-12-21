@@ -417,8 +417,11 @@ Every request is reviewed within 48 hours. Bot protection via Cloudflare Turnsti
 
 ## License
 
-MIT License. See [LICENSE](LICENSE) for details.
+- **Code:** MIT. See [LICENSE](LICENSE) for details.
+- **Data:** SiberKapan's own threat feeds and domain lists served from siberkapan.org (confirmed, live, full, watch and strict phishing domain lists) are published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You may use and redistribute them, including in commercial products, with attribution to SiberKapan (https://siberkapan.org).
+- USOM-derived lists are not covered by the data license.
 
+Feed license details: [siberkapan.org/phishing-feed](https://siberkapan.org/phishing-feed)
 ---
 
 ## Contact
