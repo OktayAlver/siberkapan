@@ -422,6 +422,7 @@ Every request is reviewed within 48 hours. Bot protection via Cloudflare Turnsti
 - USOM-derived lists are not covered by the data license.
 
 Feed license details: [siberkapan.org/phishing-feed](https://siberkapan.org/phishing-feed)
+
 ---
 
 ## Contact
